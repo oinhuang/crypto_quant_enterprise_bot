@@ -1,0 +1,16 @@
+# crypto_quant_enterprise_bot - Python 3.12 依赖（Ubuntu 24.04 兼容）
+ccxt>=4.2.0
+ccxt[pro]>=4.2.0
+pandas>=2.2.0
+pandas-ta>=0.3.14b0
+sqlalchemy>=2.0.0
+redis>=5.0.0
+aiogram>=3.13.0
+streamlit>=1.40.0
+prometheus-client>=0.20.0
+tenacity>=8.2.0
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+aiohttp>=3.9.0
+websockets>=12.0
+pytest>=8.0.0

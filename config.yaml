@@ -1,0 +1,51 @@
+# crypto_quant_enterprise_bot 主配置（YAML）
+# 修改 EXCHANGE_ID 即可切换交易所：binance / okx / bybit 等
+
+app:
+  name: crypto_quant_enterprise_bot
+  # 纸上模式：true=模拟，false=真实下单
+  paper_mode: true
+  # 默认交易所（与 .env 中 EXCHANGE_ID 一致）
+  default_exchange: binance
+
+# 风控参数（企业级）
+risk:
+  # 单笔最大风险占账户比例（如 0.01 = 1%）
+  max_risk_per_trade: 0.01
+  # VaR 置信水平（如 0.95 = 95%）
+  var_confidence: 0.95
+  # 熔断：连续失败次数超过此值触发
+  circuit_breaker_failures: 5
+  # 熔断冷却时间（秒）
+  circuit_breaker_cooldown: 300
+  # 单日最大亏损比例（触发 Kill Switch）
+  max_daily_loss_ratio: 0.05
+
+# 交易对与周期
+trading:
+  symbols:
+    - BTC/USDT
+    - ETH/USDT
+  timeframe: 1h
+
+# 监控与审计
+monitoring:
+  # Prometheus 端口（仅内网）
+  prometheus_port: 9090
+  # 审计日志保留天数
+  audit_retention_days: 90
+  # 延迟告警阈值（毫秒）
+  latency_alert_ms: 500
+
+# Streamlit 控制台
+console:
+  host: 0.0.0.0
+  port: 8501
+
+# 数据库与 Redis（Docker 内使用服务名）
+database:
+  url: sqlite:///./data/audit.db
+redis:
+  host: redis
+  port: 6379
+  db: 0

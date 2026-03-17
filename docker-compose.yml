@@ -1,0 +1,49 @@
+# crypto_quant_enterprise_bot - Docker Compose v2（兼容 Ubuntu 24.04 官方 apt 安装）
+# 阿里云新加坡 VPS 优化：健康检查、自动重启、数据持久化
+
+version: "3.8"
+
+services:
+  app:
+    build: .
+    image: crypto_quant_enterprise_bot:latest
+    container_name: crypto_quant_bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "8501:8501"   # Streamlit 控制台
+      - "9090:9090"   # Prometheus metrics（可选）
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis; r=redis.Redis(host='redis', port=6379); r.ping()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # 国内 VPS 可配置镜像加速（按需取消注释）
+    # pull_policy: never
+
+  redis:
+    image: redis:7-alpine
+    container_name: crypto_quant_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  redis_data:
